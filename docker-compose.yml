@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      PORT: 4000
+      JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_ORIGIN: https://${DOMAIN}
+    volumes:
+      - auth_data:/app/data
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - backend
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    restart: unless-stopped
+
+volumes:
+  auth_data:

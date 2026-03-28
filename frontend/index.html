@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Auth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">AUTH DEMO</p>
+      <h1>직접 구현한 로그인 시스템</h1>
+      <p class="hero-copy">
+        회원가입, 로그인, 프로필 조회를 한 화면에서 확인할 수 있는 과제용 풀스택 예제입니다.
+        백엔드는 Express와 SQLite, 배포는 Nginx 리버스 프록시와 HTTPS를 기준으로 구성했습니다.
+      </p>
+    </section>
+
+    <section class="panel" id="auth-section">
+      <div class="tabs" role="tablist" aria-label="인증 탭">
+        <button class="tab active" data-tab="signup" type="button">회원가입</button>
+        <button class="tab" data-tab="login" type="button">로그인</button>
+      </div>
+
+      <form id="signup-form" class="form active">
+        <label>
+          아이디
+          <input type="text" name="username" placeholder="아이디를 입력하세요" required />
+        </label>
+        <label>
+          이메일
+          <input type="email" name="email" placeholder="example@email.com" required />
+        </label>
+        <label>
+          비밀번호
+          <input type="password" name="password" placeholder="8자 이상 입력하세요" required />
+        </label>
+        <button class="primary" type="submit">가입하고 시작하기</button>
+      </form>
+
+      <form id="login-form" class="form">
+        <label>
+          이메일
+          <input type="email" name="email" placeholder="example@email.com" required />
+        </label>
+        <label>
+          비밀번호
+          <input type="password" name="password" placeholder="비밀번호를 입력하세요" required />
+        </label>
+        <button class="primary" type="submit">로그인</button>
+      </form>
+
+      <p id="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel hidden" id="profile-section">
+      <div class="profile-header">
+        <div>
+          <p class="eyebrow">PROFILE</p>
+          <h2>로그인 완료</h2>
+        </div>
+        <button id="logout-btn" class="ghost" type="button">로그아웃</button>
+      </div>
+
+      <div class="profile-grid">
+        <article>
+          <span>ID</span>
+          <strong id="profile-id">-</strong>
+        </article>
+        <article>
+          <span>아이디</span>
+          <strong id="profile-username">-</strong>
+        </article>
+        <article>
+          <span>이메일</span>
+          <strong id="profile-email">-</strong>
+        </article>
+        <article>
+          <span>가입일</span>
+          <strong id="profile-created-at">-</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

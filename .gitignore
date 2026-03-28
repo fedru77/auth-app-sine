@@ -1,0 +1,5 @@
+.env
+ssl/
+backend/data.sqlite
+backend/data/
+*.db
